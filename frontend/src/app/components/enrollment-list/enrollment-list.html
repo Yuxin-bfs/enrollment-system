@@ -1,0 +1,38 @@
+<div>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Enrollments</h2>
+        <a routerLink="/enrollments/new" class="btn btn-primary">+ New Enrollment</a>
+    </div>
+
+    <table class="table table-bordered table-hover table-striped">
+        <thead class="table-primary">
+            <tr>
+                <th>Student</th>
+                <th>Event</th>
+                <th>Enrollment Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let enrollment of enrollments">
+                <td>{{ enrollment.student_detail?.first_name }} {{ enrollment.student_detail?.last_name }}</td>
+                <td>{{ enrollment.event_name }}</td>
+                <td>{{ enrollment.enrollment_date }}</td>
+                <td>
+                    <span class="badge" [ngClass]="{
+              'bg-success': enrollment.status === 'confirmed',
+              'bg-warning text-dark': enrollment.status === 'pending',
+              'bg-danger': enrollment.status === 'cancelled'
+            }">
+                        {{ enrollment.status }}
+                    </span>
+                </td>
+                <td>
+                    <a [routerLink]="['/enrollments/edit', enrollment.id]" class="btn btn-sm btn-warning me-2">Edit</a>
+                    <button (click)="deleteEnrollment(enrollment.id!)" class="btn btn-sm btn-danger">Cancel</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,33 @@
+<div class="card shadow-sm p-4" style="max-width: 600px;">
+    <h2 class="mb-4">{{ isEditMode ? 'Edit Event' : 'Add New Event' }}</h2>
+
+    <form (ngSubmit)="saveEvent()">
+        <div class="mb-3">
+            <label class="form-label">Event Name</label>
+            <input type="text" class="form-control" [(ngModel)]="event.event_name" name="event_name" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Event Date</label>
+            <input type="date" class="form-control" [(ngModel)]="event.event_date" name="event_date" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" rows="3" [(ngModel)]="event.event_description" name="event_description"
+                required></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Registration Closing Date</label>
+            <input type="date" class="form-control" [(ngModel)]="event.registration_closing_date"
+                name="registration_closing_date" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Registration Fees ($)</label>
+            <input type="number" class="form-control" [(ngModel)]="event.registration_fees" name="registration_fees"
+                required />
+        </div>
+        <button type="submit" class="btn btn-primary">
+            {{ isEditMode ? 'Update Event' : 'Create Event' }}
+        </button>
+        <a routerLink="/events" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+</div>
